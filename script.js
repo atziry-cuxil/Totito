@@ -13,49 +13,54 @@ let jugador2 = [];
 let ocupado = [];
 let contadorTurnos = 0;
 let fin = false;
+let aleatorio = Math.floor(Math.random())
+
+let jugadorXX = 0;
+let jugadorOO = 0;
+let empate = 0;
 
 let botones = document.querySelectorAll('.btn')
 let reinicio = document.querySelector('#reinicio')
 let mensaje = document.querySelector('#mensaje')
+let turno = document.querySelector('.fs-4')
+let uno = document.querySelector('#J-uno')
+let dos = document.querySelector('#J-dos')
+let ambos = document.querySelector('#Ambos')
 
 let validacionGanador = () => {
     if (jugador1.length >= 3 || jugador2.length >= 3) {
         for (let i = 0; i < combinacionesGanadoras.length; i++) {
 
-            // let jugadorX = 0;
-            // let jugadorO = 0;
             let jugadorX = [];
             let jugadorO = [];
 
             for (let subarreglo = 0; subarreglo < 3; subarreglo++) {
                 if (jugador1.includes(combinacionesGanadoras[i][subarreglo])) {
                     jugadorX.push(combinacionesGanadoras[i][subarreglo])
-                    //jugadorX++
+
                 } else if (jugador2.includes(combinacionesGanadoras[i][subarreglo])) {
                     jugadorO.push(combinacionesGanadoras[i][subarreglo])
-                    //jugadorO++
+ 
                 }
             }
 
             if (jugadorX.length >= 3) {
-                mensaje.textContent = ' ¡¡¡ Ganador Jugador 1 !!!'//jugador uno
+                mensaje.textContent = ' ¡¡ Ganador Jugador 1 !!!'//jugador uno
+                    jugadorXX++
                 fin = true;
-                
+
                 break;
             } else if (jugadorO.length >= 3) {
-                mensaje.textContent = ' ¡¡¡ Ganador Jugador 2 !!!'//jugador dos
+                mensaje.textContent = ' ¡¡ Ganador Jugador 2 !!!'//jugador dos
+                   jugadorOO++
                 fin = true;
                 break;
             }
-
             jugadorO = [];
             jugadorX = [];
-            //jugadorO = 0;
-            //jugadorX = 0;
         }
     }
 }
-
 for (let i = 0; i < botones.length; i++) {
     botones[i].addEventListener('click', (event) => {
         if (!fin) {
@@ -64,6 +69,9 @@ for (let i = 0; i < botones.length; i++) {
                 ocupado.push(event.target.id)
                 if (contadorTurnos % 2 == 0) {
                     event.target.textContent = "x"
+                    turno.textContent = 'Turno: Jugador O'
+                    event.target.classList.add('bg-warning')
+
                     if (!jugador1.includes(parseInt(event.target.id))) {
                         jugador1.push(parseInt(event.target.id))
                     }
@@ -72,10 +80,13 @@ for (let i = 0; i < botones.length; i++) {
                     if (!jugador2.includes(parseInt(event.target.id))) {
                         jugador2.push(parseInt(event.target.id))
                     }
+                    turno.textContent = 'Turno: Jugador X'
+                    //event.target.classList.add('bg-danger')
                 }
                 validacionGanador()
                 if (contadorTurnos == 9 && fin == false) {
                     mensaje.textContent = 'Empate ente jugadores'
+                    empate++
                 }
             }
         }
@@ -90,5 +101,11 @@ reinicio.addEventListener('click', (event) => {
     botones.forEach(btn => btn.textContent = '')
     mensaje.textContent = ''
     fin = false;
+    turno.textContent = 'Turno: '
+    botones.forEach(btn => btn.classList.remove('bg-warning'))
+    botones.forEach(btn => btn.classList.remove('text-warning-emphasis'))
+    uno.textContent = 'Jugador 1: ' + jugadorXX
+    dos.textContent = 'Jugador 2: ' + jugadorOO
+    ambos.textContent = 'Jugador 3: ' + empate
 })
 
