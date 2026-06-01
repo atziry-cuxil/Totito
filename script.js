@@ -26,6 +26,7 @@ let turno = document.querySelector('.fs-4')
 let uno = document.querySelector('#J-uno')
 let dos = document.querySelector('#J-dos')
 let ambos = document.querySelector('#Ambos')
+let reinicioTablero = document.querySelector('#reinicioTablero')
 
 let validacionGanador = () => {
     if (jugador1.length >= 3 || jugador2.length >= 3) {
@@ -46,13 +47,19 @@ let validacionGanador = () => {
 
             if (jugadorX.length >= 3) {
                 mensaje.textContent = ' ¡¡ Ganador Jugador 1 !!!'//jugador uno
-                    jugadorXX++
+                jugadorXX++
+                botones[jugadorX[0]].classList.add('text-danger')
+                botones[jugadorX[1]].classList.add('text-danger')
+                botones[jugadorX[2]].classList.add('text-danger')
                 fin = true;
 
                 break;
             } else if (jugadorO.length >= 3) {
                 mensaje.textContent = ' ¡¡ Ganador Jugador 2 !!!'//jugador dos
-                   jugadorOO++
+                jugadorOO++
+                botones[jugadorO[0]].classList.add('text-danger')
+                botones[jugadorO[1]].classList.add('text-danger')
+                botones[jugadorO[2]].classList.add('text-danger')
                 fin = true;
                 break;
             }
@@ -62,7 +69,7 @@ let validacionGanador = () => {
     }
 }
 for (let i = 0; i < botones.length; i++) {
-    botones[i].addEventListener('click', (event) => {
+    botones[i].addEventListener('click', (event) => {  
         if (!fin) {
             if (!ocupado.includes(event.target.id)) {
                 contadorTurnos++
@@ -81,7 +88,6 @@ for (let i = 0; i < botones.length; i++) {
                         jugador2.push(parseInt(event.target.id))
                     }
                     turno.textContent = 'Turno: Jugador X'
-                    //event.target.classList.add('bg-danger')
                 }
                 validacionGanador()
                 if (contadorTurnos == 9 && fin == false) {
@@ -104,8 +110,17 @@ reinicio.addEventListener('click', (event) => {
     turno.textContent = 'Turno: '
     botones.forEach(btn => btn.classList.remove('bg-warning'))
     botones.forEach(btn => btn.classList.remove('text-warning-emphasis'))
+    botones.forEach(btn => btn.classList.remove('text-danger'))
     uno.textContent = 'Jugador 1: ' + jugadorXX
     dos.textContent = 'Jugador 2: ' + jugadorOO
-    ambos.textContent = 'Jugador 3: ' + empate
+    ambos.textContent = 'Empates: ' + empate
+})
+reinicioTablero.addEventListener('click', (event) => {
+    jugadorXX = 0;
+    jugadorOO = 0;
+    empate = 0;
+    uno.textContent = 'Jugador 1: ' + jugadorXX
+    dos.textContent = 'Jugador 2: ' + jugadorOO
+    ambos.textContent = 'Empates: ' + empate
 })
 

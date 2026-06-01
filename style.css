@@ -62,3 +62,11 @@ main {
     color: rgb(255, 238, 238);
     border: 0.1rem solid rgb(136, 136, 58);
 }
+#reinicioTablero {
+    width: 6rem;
+    height: 3rem;
+    background-color: black;
+    border-radius: 0.5rem;
+    color: white;
+    font-size: 0.8rem;
+}
