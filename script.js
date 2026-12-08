@@ -13,7 +13,6 @@ let jugador2 = [];
 let ocupado = [];
 let contadorTurnos = 0;
 let fin = false;
-let aleatorio = Math.floor(Math.random())
 
 let jugadorXX = 0;
 let jugadorOO = 0;
@@ -68,6 +67,7 @@ let validacionGanador = () => {
         }
     }
 }
+
 for (let i = 0; i < botones.length; i++) {
     botones[i].addEventListener('click', (event) => {  
         if (!fin) {

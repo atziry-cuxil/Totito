@@ -12,7 +12,7 @@
 body{
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(180deg, #ffb82b, #fa3232 30.09%, #b51313 56.76%, #fa3232 76.85%, #ffb82b 95.28%);
+    background: linear-gradient(180deg, #ffb82b, #fa3232 30.09%, #c81212 56.76%, #fa3232 76.85%, #ffb82b 95.28%);
     background-repeat: no-repeat;
 }
 main {
@@ -70,3 +70,4 @@ main {
     color: white;
     font-size: 0.8rem;
 }
+
